@@ -94,7 +94,7 @@ public class MainActivity extends Activity {
         scroll.addView(box, new ScrollView.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
 
         TextView badge = new TextView(this);
-        badge.setText("BOOKVAULT  •  ANDROID");
+        badge.setText("BOOKORA  •  ANDROID");
         badge.setTextColor(Color.parseColor("#1F6F5F"));
         badge.setTextSize(12);
         badge.setLetterSpacing(0.15f);
@@ -109,7 +109,7 @@ public class MainActivity extends Activity {
         box.addView(title);
 
         TextView lead = new TextView(this);
-        lead.setText("Enter the address of your BookVault server. You can change it any time from the app menu.");
+        lead.setText("Enter the address of your Bookora server. You can change it any time from the app menu.");
         lead.setTextColor(Color.parseColor("#5A6D68"));
         lead.setTextSize(15);
         lead.setLineSpacing(dp(3), 1f);
@@ -171,7 +171,7 @@ public class MainActivity extends Activity {
         box.addView(helpTitle);
 
         TextView help = new TextView(this);
-        help.setText("1. On your computer, run the BookVault server:\n"
+        help.setText("1. On your computer, run the Bookora server:\n"
                 + "   cd server\n   npm run dev\n\n"
                 + "2. Make sure your phone and computer are on the same Wi-Fi.\n\n"
                 + "3. Find your computer's LAN IP (e.g. 192.168.1.5) and enter\n"
@@ -206,7 +206,7 @@ public class MainActivity extends Activity {
         col.addView(bar, barParams);
 
         TextView brand = new TextView(this);
-        brand.setText("BookVault");
+        brand.setText("Bookora");
         brand.setTextColor(Color.WHITE);
         brand.setTextSize(18);
         brand.setTypeface(null, android.graphics.Typeface.BOLD);
@@ -304,7 +304,7 @@ public class MainActivity extends Activity {
         webView.setDownloadListener((url, userAgent, contentDisposition, mimetype, contentLength) -> {
             try {
                 DownloadManager.Request req = new DownloadManager.Request(Uri.parse(url));
-                req.setTitle("BookVault download");
+                req.setTitle("Bookora download");
                 req.setDescription("Downloading your ebook");
                 req.setMimeType(mimetype != null && !mimetype.isEmpty() ? mimetype : "application/octet-stream");
                 req.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
