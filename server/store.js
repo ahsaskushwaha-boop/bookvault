@@ -16,7 +16,7 @@ function ensure() {
     const initial = {
       admin: { username: adminUsername, passwordHash },
       settings: {
-        storeName: 'My Ebook Store',
+        storeName: 'Bookora',
         whatsappNumber: '923000000000',
         currency: 'PKR',
         tagline: 'Premium digital books, delivered securely.'
