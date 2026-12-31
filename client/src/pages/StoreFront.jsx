@@ -16,6 +16,7 @@ export default function StoreFront() {
     if (logoTaps.current >= 30) {
       logoTaps.current = 0
       clearTimeout(logoTimer.current)
+      try { sessionStorage.setItem('bookvault_admin_unlock', '1') } catch { /* ignore */ }
       navigate('/admin')
     }
   }

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { api, formatPrice, setToken } from '../api'
 import {
   BookIcon, PlusIcon, TrashIcon, EditIcon, UnlockIcon, LockIcon,
@@ -9,6 +9,13 @@ import {
 const emptyBook = { title: '', author: '', description: '', price: '', cover: null, book: null }
 
 export default function AdminPage() {
+  const navigate = useNavigate()
+  useEffect(() => {
+    let unlocked = false
+    try { unlocked = sessionStorage.getItem('bookvault_admin_unlock') === '1' } catch { /* ignore */ }
+    if (!unlocked) navigate('/', { replace: true })
+  }, [navigate])
+
   const [token, setTokenState] = useState(() => localStorage.getItem('admin_token') || '')
   const [user, setUser] = useState(null)
   const [checking, setChecking] = useState(true)
