@@ -21,7 +21,7 @@ export default function StoreFront() {
     }
   }
 
-  const [settings, setSettings] = useState({ storeName: 'BookVault', tagline: 'Premium digital books, delivered securely.', currency: 'PKR', whatsappNumber: '' })
+  const [settings, setSettings] = useState({ storeName: 'Bookora', tagline: 'Premium digital books, delivered securely.', currency: 'PKR', whatsappNumber: '' })
   const [books, setBooks] = useState([])
   const [loading, setLoading] = useState(true)
   const [selected, setSelected] = useState(null)
@@ -50,7 +50,7 @@ export default function StoreFront() {
     return () => { alive = false }
   }, [])
 
-  const storeName = settings.storeName || 'BookVault'
+  const storeName = settings.storeName || 'Bookora'
 
   function openBuy(book) {
     setSelected(book)

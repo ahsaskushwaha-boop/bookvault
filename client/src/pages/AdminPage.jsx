@@ -263,7 +263,7 @@ export default function AdminPage() {
           <div className="login-brand">
             <Link className="brand" to="/">
               <span className="brand-mark"><BookIcon size={20} /></span>
-              <span>BookVault</span>
+              <span>Bookora</span>
             </Link>
           </div>
           <h1>Admin login</h1>
@@ -294,7 +294,7 @@ export default function AdminPage() {
         <div className="admin-top-inner">
           <div className="admin-brand">
             <div className="admin-brand-mark"><BookIcon size={18} /></div>
-            <h1>BookVault <span>Admin</span></h1>
+            <h1>Bookora <span>Admin</span></h1>
           </div>
           <div className="admin-top-actions">
             <Link to="/" className="btn btn-ghost btn-sm">View store</Link>
@@ -552,7 +552,7 @@ export default function AdminPage() {
                     <div className="form-grid">
                       <div className="field">
                         <label htmlFor="storeName">Store name</label>
-                        <input id="storeName" value={settings.storeName} onChange={(e) => setSettings({ ...settings, storeName: e.target.value })} placeholder="My Ebook Store" />
+                        <input id="storeName" value={settings.storeName} onChange={(e) => setSettings({ ...settings, storeName: e.target.value })} placeholder="Bookora" />
                       </div>
                       <div className="field">
                         <label htmlFor="currency">Currency</label>

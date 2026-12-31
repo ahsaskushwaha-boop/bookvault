@@ -53,7 +53,7 @@ export default function AccessPage() {
         <div className="container header-inner">
           <Link className="brand" to="/" onClick={handleLogoTap}>
             <span className="brand-mark"><BookIcon size={20} /></span>
-            <span>BookVault</span>
+            <span>Bookora</span>
           </Link>
           <div className="header-actions">
             <Link to="/" className="btn btn-ghost btn-sm"><ArrowLeftIcon size={16} /> Back to store</Link>
