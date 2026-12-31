@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: bookvault
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: STORAGE_DIR
+        value: /tmp/bookvault-storage
+
+# NOTE (Free plan): Render's free web service filesystem is ephemeral, so uploaded
+# ebooks and orders are reset on restart. For permanent storage, upgrade the
+# service to a paid plan, mount a persistent disk at /data and set STORAGE_DIR=/data:
+#
+#   disk:
+#     name: bookvault-data
+#     mountPath: /data
+#   envVars:
+#     - key: STORAGE_DIR
+#       value: /data
