@@ -2,7 +2,7 @@
 
 APK file: **`BookVault.apk`** (in this folder, signed release build, Android 7.0+ / API 24+).
 
-The APK is the Android client for your BookVault store & admin panel. It connects to your Node server (which serves both the React app and the API on one port).
+The APK is the Android client for your BookVault store & admin panel. It is **pre-configured with the live Render server**: `https://bookvault-lgn1.onrender.com` — just install and open, no setup needed. You can still change the server URL anytime from the **⋮** menu (for local Wi-Fi testing or a different host).
 
 ## 1. Start the server on your computer
 Double-click **`start-server.bat`** (or run):

@@ -57,7 +57,7 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         prefs = getSharedPreferences(PREFS, MODE_PRIVATE);
-        baseUrl = normalize(prefs.getString(KEY_URL, ""));
+        baseUrl = normalize(prefs.getString(KEY_URL, getString(R.string.default_server_url)));
 
         root = new FrameLayout(this);
         root.setBackgroundColor(Color.parseColor("#FAF8F4"));
