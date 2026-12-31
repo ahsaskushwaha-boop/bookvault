@@ -11,7 +11,7 @@ const dbPath = path.join(dataDir, 'db.json');
 function ensure() {
   if (!fs.existsSync(dataDir)) fs.mkdirSync(dataDir, { recursive: true });
   if (!fs.existsSync(dbPath)) {
-    const passwordHash = bcrypt.hashSync('admin123', 10);
+    const passwordHash = bcrypt.hashSync(process.env.ADMIN_PASSWORD || 'vijay@12345', 10);
     const initial = {
       admin: { username: 'admin', passwordHash },
       settings: {
