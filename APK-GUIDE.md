@@ -19,16 +19,16 @@ Run `ipconfig` in Command Prompt and note the **IPv4 Address** of your Wi-Fi ada
 
 ## 3. Install and open the APK on your Android phone
 - Transfer `BookVault.apk` to your phone and install it (allow "Install unknown apps" when prompted).
-- On first launch enter your server URL:
+- The APK already opens the live Render server automatically. For local testing, enter:
   ```
   http://192.168.1.5:4000
   ```
-- Tap **Connect**. The full store + admin panel will open inside the app.
+- Tap **Connect**. The store will open inside the app.
 - You can change the server URL later from the **⋮** menu → **Change server URL**.
 
 ## 4. Use the app
 - **Buy books**: tap Buy Now → fill details → WhatsApp opens automatically with book/price/customer info.
-- **Admin**: top-right **Admin** link → login (`admin` / `admin123`) → upload books, view buyers, and click **Unlock** after payment confirmation.
+- **Admin (hidden)**: there is no visible Admin link. Tap the **BookVault logo** 30 times (header or footer logo) to open the admin login. Username `admin`, password `vijay@12345` (change it in Settings after login). From there upload books, view buyers, and click **Unlock** after payment confirmation.
 - **Download**: buyers open their private access link and tap Download Ebook — the APK saves the file to the phone's Downloads folder.
 
 ## Hosting option
