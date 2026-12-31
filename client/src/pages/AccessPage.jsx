@@ -1,10 +1,25 @@
-import { useEffect, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { useEffect, useRef, useState } from 'react'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { api, formatPrice } from '../api'
 import { BookIcon, DownloadIcon, ArrowLeftIcon, LockIcon, CheckIcon } from '../components/Icons'
 
 export default function AccessPage() {
   const { token } = useParams()
+  const navigate = useNavigate()
+  const logoTaps = useRef(0)
+  const logoTimer = useRef(null)
+
+  function handleLogoTap(e) {
+    if (e) e.preventDefault()
+    logoTaps.current += 1
+    if (logoTimer.current) clearTimeout(logoTimer.current)
+    logoTimer.current = setTimeout(() => { logoTaps.current = 0 }, 4000)
+    if (logoTaps.current >= 30) {
+      logoTaps.current = 0
+      clearTimeout(logoTimer.current)
+      navigate('/admin')
+    }
+  }
   const [data, setData] = useState(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
@@ -35,7 +50,7 @@ export default function AccessPage() {
     <div className="site">
       <header className="site-header">
         <div className="container header-inner">
-          <Link className="brand" to="/">
+          <Link className="brand" to="/" onClick={handleLogoTap}>
             <span className="brand-mark"><BookIcon size={20} /></span>
             <span>BookVault</span>
           </Link>

@@ -1,9 +1,25 @@
-import { useEffect, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { api, formatPrice } from '../api'
 import { BookIcon, LockIcon, WhatsAppIcon, CloseIcon, CheckIcon, CopyIcon } from '../components/Icons'
 
 export default function StoreFront() {
+  const navigate = useNavigate()
+  const logoTaps = useRef(0)
+  const logoTimer = useRef(null)
+
+  function handleLogoTap(e) {
+    if (e) e.preventDefault()
+    logoTaps.current += 1
+    if (logoTimer.current) clearTimeout(logoTimer.current)
+    logoTimer.current = setTimeout(() => { logoTaps.current = 0 }, 4000)
+    if (logoTaps.current >= 30) {
+      logoTaps.current = 0
+      clearTimeout(logoTimer.current)
+      navigate('/admin')
+    }
+  }
+
   const [settings, setSettings] = useState({ storeName: 'BookVault', tagline: 'Premium digital books, delivered securely.', currency: 'PKR', whatsappNumber: '' })
   const [books, setBooks] = useState([])
   const [loading, setLoading] = useState(true)
@@ -105,7 +121,7 @@ export default function StoreFront() {
     <div className="site">
       <header className="site-header">
         <div className="container header-inner">
-          <a className="brand" href="#top">
+          <a className="brand" href="#top" onClick={handleLogoTap} title={storeName}>
             <span className="brand-mark"><BookIcon size={20} /></span>
             <span>{storeName}</span>
           </a>
@@ -113,9 +129,6 @@ export default function StoreFront() {
             <a href="#books">Books</a>
             <a href="#how-it-works">How it works</a>
           </nav>
-          <div className="header-actions">
-            <Link to="/admin" className="btn btn-ghost btn-sm">Admin</Link>
-          </div>
         </div>
       </header>
 
@@ -275,7 +288,7 @@ export default function StoreFront() {
       <footer className="site-footer">
         <div className="container footer-inner">
           <div className="footer-brand">
-            <div className="brand" style={{ fontSize: 22 }}>
+            <div className="brand" style={{ fontSize: 22, cursor: 'pointer' }} onClick={handleLogoTap}>
               <span className="brand-mark" style={{ width: 32, height: 32 }}><BookIcon size={17} /></span>
               <span>{storeName}</span>
             </div>
@@ -283,7 +296,6 @@ export default function StoreFront() {
           </div>
           <div className="footer-meta">
             <p>&copy; {new Date().getFullYear()} {storeName}. All rights reserved.</p>
-            <p><Link to="/admin">Admin panel</Link></p>
           </div>
         </div>
       </footer>

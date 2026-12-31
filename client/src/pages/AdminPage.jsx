@@ -275,9 +275,6 @@ export default function AdminPage() {
             <button type="submit" className="btn btn-primary" disabled={loginBusy}>{loginBusy ? 'Signing in...' : 'Sign in'}</button>
           </form>
 
-          <div className="login-note">
-            <strong>Default credentials:</strong> username <code>admin</code> / password <code>admin123</code>. Change the password after first login from Settings.
-          </div>
           <Link to="/" className="back-link"><span aria-hidden="true">&larr;</span> Back to store</Link>
         </div>
       </div>
