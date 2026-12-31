@@ -11,9 +11,10 @@ const dbPath = path.join(dataDir, 'db.json');
 function ensure() {
   if (!fs.existsSync(dataDir)) fs.mkdirSync(dataDir, { recursive: true });
   if (!fs.existsSync(dbPath)) {
+    const adminUsername = process.env.ADMIN_USERNAME || 'vijay';
     const passwordHash = bcrypt.hashSync(process.env.ADMIN_PASSWORD || 'vijay@12345', 10);
     const initial = {
-      admin: { username: 'admin', passwordHash },
+      admin: { username: adminUsername, passwordHash },
       settings: {
         storeName: 'My Ebook Store',
         whatsappNumber: '923000000000',
