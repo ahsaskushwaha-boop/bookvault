@@ -10,6 +10,9 @@ const dbPath = path.join(dataDir, 'db.json');
 
 function ensure() {
   if (!fs.existsSync(dataDir)) fs.mkdirSync(dataDir, { recursive: true });
+  if (!fs.existsSync(uploadsDir)) fs.mkdirSync(uploadsDir, { recursive: true });
+  if (!fs.existsSync(path.join(uploadsDir, 'covers'))) fs.mkdirSync(path.join(uploadsDir, 'covers'), { recursive: true });
+  if (!fs.existsSync(path.join(uploadsDir, 'books'))) fs.mkdirSync(path.join(uploadsDir, 'books'), { recursive: true });
   if (!fs.existsSync(dbPath)) {
     const adminUsername = process.env.ADMIN_USERNAME || 'vijay';
     const passwordHash = bcrypt.hashSync(process.env.ADMIN_PASSWORD || 'vijay@12345', 10);

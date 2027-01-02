@@ -40,8 +40,22 @@ const storage = multer.diskStorage({
 
 const upload = multer({
   storage,
-  limits: { fileSize: 80 * 1024 * 1024 }, // 80MB
+  limits: { fileSize: 100 * 1024 * 1024 }, // 100MB per file
 });
+
+function uploadBookFiles(req, res, next) {
+  const handler = upload.fields([{ name: 'cover', maxCount: 1 }, { name: 'book', maxCount: 1 }]);
+  handler(req, res, (err) => {
+    if (!err) return next();
+    if (err instanceof multer.MulterError) {
+      if (err.code === 'LIMIT_FILE_SIZE') {
+        return res.status(413).json({ error: 'File too large. Maximum allowed size is 100 MB per file.' });
+      }
+      return res.status(400).json({ error: `Upload error: ${err.code}` });
+    }
+    return res.status(400).json({ error: err.message || 'Upload failed' });
+  });
+}
 
 function auth(req, res, next) {
   const header = req.headers.authorization || '';
@@ -179,7 +193,7 @@ app.get('/api/admin/books', auth, (req, res) => {
   })));
 });
 
-app.post('/api/admin/books', auth, upload.fields([{ name: 'cover', maxCount: 1 }, { name: 'book', maxCount: 1 }]), (req, res) => {
+app.post('/api/admin/books', auth, uploadBookFiles, (req, res) => {
   try {
     const { title, author, description, price } = req.body || {};
     if (!title || !price) return res.status(400).json({ error: 'Title and price are required' });
@@ -194,7 +208,7 @@ app.post('/api/admin/books', auth, upload.fields([{ name: 'cover', maxCount: 1 }
   }
 });
 
-app.put('/api/admin/books/:id', auth, upload.fields([{ name: 'cover', maxCount: 1 }, { name: 'book', maxCount: 1 }]), (req, res) => {
+app.put('/api/admin/books/:id', auth, uploadBookFiles, (req, res) => {
   try {
     const updated = store.updateBook(req.params.id, req.body || {}, req.files || {});
     if (!updated) return res.status(404).json({ error: 'Book not found' });
@@ -256,6 +270,22 @@ app.get(/.*/, (req, res) => {
   const indexFile = path.join(distDir, 'index.html');
   if (fs.existsSync(indexFile)) return res.sendFile(indexFile);
   res.status(404).send('Frontend not built yet. Run: cd client && npm run build');
+});
+
+// Global error handler (including oversized uploads / unexpected errors)
+app.use((err, req, res, next) => {
+  if (err instanceof multer.MulterError) {
+    if (err.code === 'LIMIT_FILE_SIZE') {
+      return res.status(413).json({ error: 'File too large. Maximum allowed size is 100 MB per file.' });
+    }
+    return res.status(400).json({ error: `Upload error: ${err.code}` });
+  }
+  if (err && err.type === 'entity.too.large') {
+    return res.status(413).json({ error: 'Request too large.' });
+  }
+  console.error('Unhandled error:', err);
+  if (res.headersSent) return next(err);
+  res.status(500).json({ error: err && err.message ? err.message : 'Server error' });
 });
 
 app.listen(PORT, '0.0.0.0', () => {
